@@ -1,0 +1,70 @@
+
+{
+  "name": "students",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["student_id", "student_name", "card_uid", "room_number", "status"],
+        "properties": {
+          "student_id": {
+            "bsonType": "string",
+            "description": "학번"
+          },
+          "student_name": {
+            "bsonType": "string",
+            "description": "학생 이름"
+          },
+          "card_uid": {
+            "bsonType": "string",
+            "description": "카드 UID"
+          },
+          "room_number": {
+            "bsonType": "string",
+            "description": "호실 번호"
+          },
+          "phone": {
+            "bsonType": "string",
+            "description": "연락처"
+          },
+          "email": {
+            "bsonType": "string",
+            "description": "이메일"
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": ["ACTIVE", "INACTIVE", "GRADUATED"],
+            "description": "재학 상태"
+          },
+          "current_status": {
+            "bsonType": "string",
+            "enum": ["IN", "OUT"],
+            "description": "현재 출입 상태"
+          },
+          "last_access": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "최근 출입 시간"
+          },
+          "creator": {
+            "bsonType": "string",
+            "description": "등록자"
+          },
+          "createdAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "등록 시간"
+          },
+          "updatedAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "수정 시간"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

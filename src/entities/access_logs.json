@@ -1,0 +1,61 @@
+
+{
+  "name": "access_logs",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["student_id", "student_name", "card_uid", "access_type", "timestamp", "location"],
+        "properties": {
+          "student_id": {
+            "bsonType": "string",
+            "description": "학번"
+          },
+          "student_name": {
+            "bsonType": "string",
+            "description": "학생 이름"
+          },
+          "card_uid": {
+            "bsonType": "string",
+            "description": "카드 UID"
+          },
+          "access_type": {
+            "bsonType": "string",
+            "enum": ["IN", "OUT"],
+            "description": "출입 유형 (입실/퇴실)"
+          },
+          "timestamp": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "출입 시간 (ISO 8601)"
+          },
+          "location": {
+            "bsonType": "string",
+            "description": "출입 위치"
+          },
+          "is_authorized": {
+            "bsonType": "bool",
+            "description": "인증 여부"
+          },
+          "alert_type": {
+            "bsonType": "string",
+            "enum": ["NONE", "UNREGISTERED_CARD", "AFTER_HOURS", "DUPLICATE_ENTRY"],
+            "description": "알림 유형"
+          },
+          "creator": {
+            "bsonType": "string",
+            "description": "기록 생성자"
+          },
+          "createdAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "생성 시간"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}
